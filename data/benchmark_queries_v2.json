@@ -1,0 +1,527 @@
+[
+  {
+    "query_id": "qv2_000",
+    "category": "semantic",
+    "source": "scifact",
+    "query": "Does the RanBP1 protein affect the speed of the Ran-RanGAP reaction?",
+    "gold_doc_id": "sci_000"
+  },
+  {
+    "query_id": "qv2_001",
+    "category": "semantic",
+    "source": "scifact",
+    "query": "What stress treatment triggers a heat-shock-like response in Chironomus thummi cells?",
+    "gold_doc_id": "sci_001"
+  },
+  {
+    "query_id": "qv2_002",
+    "category": "semantic",
+    "source": "scifact",
+    "query": "Can stimulating serotonin receptors in dopamine neurons help curb binge eating?",
+    "gold_doc_id": "sci_002"
+  },
+  {
+    "query_id": "qv2_003",
+    "category": "semantic",
+    "source": "scifact",
+    "query": "What evidence does this study provide about the structure of telomeres in living cells?",
+    "gold_doc_id": "sci_003"
+  },
+  {
+    "query_id": "qv2_004",
+    "category": "semantic",
+    "source": "scifact",
+    "query": "What percentage of tuberculosis patients in the Malawi hospital tested positive for HIV?",
+    "gold_doc_id": "sci_004"
+  },
+  {
+    "query_id": "qv2_005",
+    "category": "semantic",
+    "source": "pubmedqa_clinical",
+    "query": "Does being eligible for chemotherapy improve survival rates for bladder cancer patients?",
+    "gold_doc_id": "med_000"
+  },
+  {
+    "query_id": "qv2_006",
+    "category": "semantic",
+    "source": "pubmedqa_clinical",
+    "query": "Does adding a delayed phase to routine CT scans of the abdomen and pelvis provide significant benefits?",
+    "gold_doc_id": "med_001"
+  },
+  {
+    "query_id": "qv2_007",
+    "category": "semantic",
+    "source": "pubmedqa_clinical",
+    "query": "Does the SCL 90-R measure emotional distress in brain tumor patients?",
+    "gold_doc_id": "med_002"
+  },
+  {
+    "query_id": "qv2_008",
+    "category": "semantic",
+    "source": "pubmedqa_clinical",
+    "query": "Can stopping hepatitis B treatment work for some patients without causing relapse?",
+    "gold_doc_id": "med_003"
+  },
+  {
+    "query_id": "qv2_009",
+    "category": "semantic",
+    "source": "pubmedqa_clinical",
+    "query": "Does atmospheric pressure affect the likelihood of abdominal aortic aneurysm ruptures?",
+    "gold_doc_id": "med_004"
+  },
+  {
+    "query_id": "qv2_010",
+    "category": "semantic",
+    "source": "medical_pdf:B09474-eng.pdf",
+    "query": "What are the primary uses of amikacin and amoxicillin in treating infections?",
+    "gold_doc_id": "medpdf_000"
+  },
+  {
+    "query_id": "qv2_011",
+    "category": "semantic",
+    "source": "medical_pdf:B09474-eng.pdf",
+    "query": "What are the recommended uses for amoxicillin and clavulanic acid combination therapy?",
+    "gold_doc_id": "medpdf_001"
+  },
+  {
+    "query_id": "qv2_012",
+    "category": "semantic",
+    "source": "medical_pdf:B09474-eng.pdf",
+    "query": "What are the primary uses of ampicillin and benzylpenicillin in treating severe infections?",
+    "gold_doc_id": "medpdf_002"
+  },
+  {
+    "query_id": "qv2_013",
+    "category": "semantic",
+    "source": "medical_pdf:B09474-eng.pdf",
+    "query": "What are the recommended treatments for acute bacterial meningitis and other infections?",
+    "gold_doc_id": "medpdf_003"
+  },
+  {
+    "query_id": "qv2_014",
+    "category": "semantic",
+    "source": "medical_pdf:B09474-eng.pdf",
+    "query": "What are the primary uses of these antibiotics for different infections?",
+    "gold_doc_id": "medpdf_004"
+  },
+  {
+    "query_id": "qv2_015",
+    "category": "numeric_id",
+    "source": "scifact",
+    "query": "What diseases are caused by the expansion of (CTG)\u2022(CAG) repeats?",
+    "gold_doc_id": "sci_005"
+  },
+  {
+    "query_id": "qv2_016",
+    "category": "numeric_id",
+    "source": "scifact",
+    "query": "What is the relationship between ADAMTS7 rs1994016 and rs3825807 variants and PAD development?",
+    "gold_doc_id": "sci_006"
+  },
+  {
+    "query_id": "qv2_017",
+    "category": "numeric_id",
+    "source": "scifact",
+    "query": "What are the most common malignant brain tumor variants in adults and children?",
+    "gold_doc_id": "sci_007"
+  },
+  {
+    "query_id": "qv2_018",
+    "category": "numeric_id",
+    "source": "scifact",
+    "query": "What is the Pain Catastrophizing Scale (PCS) and its factor structure?",
+    "gold_doc_id": "sci_008"
+  },
+  {
+    "query_id": "qv2_019",
+    "category": "numeric_id",
+    "source": "scifact",
+    "query": "What is the role of 3q26.2 amplification in ovarian cancer progression?",
+    "gold_doc_id": "sci_009"
+  },
+  {
+    "query_id": "qv2_020",
+    "category": "numeric_id",
+    "source": "pubmedqa_clinical",
+    "query": "What is the 24% concordance rate between self-reported and device-recorded hot flashes?",
+    "gold_doc_id": "med_005"
+  },
+  {
+    "query_id": "qv2_021",
+    "category": "numeric_id",
+    "source": "pubmedqa_clinical",
+    "query": "What is the cost-effectiveness ratio of prophylactic fixation in 2006 US dollars?",
+    "gold_doc_id": "med_006"
+  },
+  {
+    "query_id": "qv2_022",
+    "category": "numeric_id",
+    "source": "pubmedqa_clinical",
+    "query": "What is the correlation between USMLE Step 2 scores and ABOS Part I scores?",
+    "gold_doc_id": "med_007"
+  },
+  {
+    "query_id": "qv2_023",
+    "category": "numeric_id",
+    "source": "pubmedqa_clinical",
+    "query": "How does antral follicle count (>6 vs. \u22646) impact IVF pregnancy rates?",
+    "gold_doc_id": "med_008"
+  },
+  {
+    "query_id": "qv2_024",
+    "category": "numeric_id",
+    "source": "pubmedqa_clinical",
+    "query": "What is the impact of PEG tube insertion timing on survival in NH residents?",
+    "gold_doc_id": "med_009"
+  },
+  {
+    "query_id": "qv2_025",
+    "category": "numeric_id",
+    "source": "medical_pdf:B09474-eng.pdf",
+    "query": "What is the recommended dosage of gentamicin for acute bacterial meningitis in neonates?",
+    "gold_doc_id": "medpdf_005"
+  },
+  {
+    "query_id": "qv2_026",
+    "category": "numeric_id",
+    "source": "medical_pdf:B09474-eng.pdf",
+    "query": "What is the recommended dosage for complicated intraabdominal infections (severe)?",
+    "gold_doc_id": "medpdf_006"
+  },
+  {
+    "query_id": "qv2_027",
+    "category": "numeric_id",
+    "source": "medical_pdf:B09474-eng.pdf",
+    "query": "What is the dosage of spectinomycin for syphilis treatment?",
+    "gold_doc_id": "medpdf_007"
+  },
+  {
+    "query_id": "qv2_028",
+    "category": "numeric_id",
+    "source": "medical_pdf:B09474-eng.pdf",
+    "query": "What is the recommended dosage of cefixime for oral liquid and solid forms?",
+    "gold_doc_id": "medpdf_008"
+  },
+  {
+    "query_id": "qv2_029",
+    "category": "numeric_id",
+    "source": "medical_pdf:B09474-eng.pdf",
+    "query": "What are the dosages of ceftriaxone recommended for neonates and children in 2025?",
+    "gold_doc_id": "medpdf_009"
+  },
+  {
+    "query_id": "qv2_030",
+    "category": "negation",
+    "source": "scifact",
+    "query": "How does Foxo1 regulate Treg cell function, excluding the role of Foxp3?",
+    "gold_doc_id": "sci_010"
+  },
+  {
+    "query_id": "qv2_031",
+    "category": "negation",
+    "source": "scifact",
+    "query": "Advantages and limitations of rodent models in bone-related research, excluding the use of non-calvarial defect models.",
+    "gold_doc_id": "sci_011"
+  },
+  {
+    "query_id": "qv2_032",
+    "category": "negation",
+    "source": "scifact",
+    "query": "How does N6-methyladenosine (m6A) influence circular RNA translation, excluding the role of eIF4G1?",
+    "gold_doc_id": "sci_012"
+  },
+  {
+    "query_id": "qv2_033",
+    "category": "negation",
+    "source": "scifact",
+    "query": "Research on TLR and NOD signaling modulation in sepsis treatment, excluding clinical trial successes.",
+    "gold_doc_id": "sci_013"
+  },
+  {
+    "query_id": "qv2_034",
+    "category": "negation",
+    "source": "scifact",
+    "query": "glioblastoma genomic landscape research excluding proteomic analysis",
+    "gold_doc_id": "sci_014"
+  },
+  {
+    "query_id": "qv2_035",
+    "category": "negation",
+    "source": "pubmedqa_clinical",
+    "query": "Impact of early discharge on newborn metabolic screening results, excluding cases without nurse home visits.",
+    "gold_doc_id": "med_010"
+  },
+  {
+    "query_id": "qv2_036",
+    "category": "negation",
+    "source": "pubmedqa_clinical",
+    "query": "palliative treatment for lung cancer comparing 25 Gy in 5 fractions vs. 50 Gy in 20 fractions, excluding studies without subgroup analysis for overall condition",
+    "gold_doc_id": "med_011"
+  },
+  {
+    "query_id": "qv2_037",
+    "category": "negation",
+    "source": "pubmedqa_clinical",
+    "query": "Can acute appendicitis be diagnosed in elderly patients without elevated leukocyte count and CRP values?",
+    "gold_doc_id": "med_012"
+  },
+  {
+    "query_id": "qv2_038",
+    "category": "negation",
+    "source": "pubmedqa_clinical",
+    "query": "Effects of desflurane on left ventricular function in intraoperative hypertension, excluding studies without transesophageal echocardiography (TEE) measurements.",
+    "gold_doc_id": "med_013"
+  },
+  {
+    "query_id": "qv2_039",
+    "category": "negation",
+    "source": "pubmedqa_clinical",
+    "query": "Can celiac disease patients develop gluten tolerance without HLA-DQ2 or DQ8 genotypes?",
+    "gold_doc_id": "med_014"
+  },
+  {
+    "query_id": "qv2_040",
+    "category": "negation",
+    "source": "medical_pdf:B09474-eng.pdf",
+    "query": "antibiotic treatment options for bacterial infections excluding surgical prophylaxis",
+    "gold_doc_id": "medpdf_010"
+  },
+  {
+    "query_id": "qv2_041",
+    "category": "negation",
+    "source": "medical_pdf:B09474-eng.pdf",
+    "query": "Essential medicines for treating complicated intraabdominal infections, excluding vancomycin and ceftazidime.",
+    "gold_doc_id": "medpdf_011"
+  },
+  {
+    "query_id": "qv2_042",
+    "category": "negation",
+    "source": "medical_pdf:B09474-eng.pdf",
+    "query": "antibiotics for treating high-risk febrile neutropenia excluding vancomycin and linezolid",
+    "gold_doc_id": "medpdf_012"
+  },
+  {
+    "query_id": "qv2_043",
+    "category": "negation",
+    "source": "medical_pdf:B09474-eng.pdf",
+    "query": "antileprosy medicines without combination therapy",
+    "gold_doc_id": "medpdf_013"
+  },
+  {
+    "query_id": "qv2_044",
+    "category": "negation",
+    "source": "medical_pdf:B09474-eng.pdf",
+    "query": "antituberculosis medicines dosage forms excluding injectable formulations",
+    "gold_doc_id": "medpdf_014"
+  },
+  {
+    "query_id": "qv2_045",
+    "category": "complex",
+    "source": "scifact",
+    "query": "How does the effectiveness of silver sulfadiazine (SSD) in treating partial-thickness burns and venous stasis ulcers vary based on the type of control dressing used (e.g., placebo, saline-soaked gauze, nonantibiotic moist dressing)?",
+    "gold_doc_id": "sci_015"
+  },
+  {
+    "query_id": "qv2_046",
+    "category": "complex",
+    "source": "scifact",
+    "query": "How do the specificity of a sponge's binding sites to the miRNA seed region and the stable expression of sponge constructs in cancer studies interact to influence the effectiveness of miRNA loss-of-function experiments?",
+    "gold_doc_id": "sci_016"
+  },
+  {
+    "query_id": "qv2_047",
+    "category": "complex",
+    "source": "scifact",
+    "query": "How do noncognate MHC class II interactions and AKT signaling pathways synergistically influence the metabolic activity and survival of memory CD4 T cells in MHC class II-deficient hosts?",
+    "gold_doc_id": "sci_017"
+  },
+  {
+    "query_id": "qv2_048",
+    "category": "complex",
+    "source": "scifact",
+    "query": "How do the specific expression patterns (constitutive vs. meiosis-specific) of Piwi proteins in *Paramecium tetraurelia* influence their distinct roles in post-transcriptional gene silencing versus genome rearrangement during sexual reproduction?",
+    "gold_doc_id": "sci_018"
+  },
+  {
+    "query_id": "qv2_049",
+    "category": "complex",
+    "source": "scifact",
+    "query": "How do the estimated expansion factors for under-reporting and the number of country-years of dengue case reports interact to influence the accuracy of dengue incidence modeling in the Global Burden of Disease Study 2013?",
+    "gold_doc_id": "sci_019"
+  },
+  {
+    "query_id": "qv2_050",
+    "category": "complex",
+    "source": "pubmedqa_clinical",
+    "query": "How do the type of milk (powdered full cream milk vs. fresh full cream milk) and the micronutrient supplement used interact to affect the nutritional adequacy of home-prepared replacement milks for infants in rural KwaZulu Natal?",
+    "gold_doc_id": "med_015"
+  },
+  {
+    "query_id": "qv2_051",
+    "category": "complex",
+    "source": "pubmedqa_clinical",
+    "query": "How does the interaction between baseline airflow obstruction and eosinophilic inflammation influence the perception of dyspnea in asthma patients, particularly in the context of ICS treatment?",
+    "gold_doc_id": "med_016"
+  },
+  {
+    "query_id": "qv2_052",
+    "category": "complex",
+    "source": "pubmedqa_clinical",
+    "query": "How do socioeconomic status and municipality invitational procedures interact to influence acceptance rates of preventive home visits among older people in Denmark?",
+    "gold_doc_id": "med_017"
+  },
+  {
+    "query_id": "qv2_053",
+    "category": "complex",
+    "source": "pubmedqa_clinical",
+    "query": "How do age and hormonal contraception status interact to influence the correlation between different androgen types (TT, FT, androstenedione, DHEAS) and sexual desire in women?",
+    "gold_doc_id": "med_018"
+  },
+  {
+    "query_id": "qv2_054",
+    "category": "complex",
+    "source": "pubmedqa_clinical",
+    "query": "How do childhood behavior problems and exposure to physical/sexual abuse interact to influence the association between adolescent MD/AUD comorbidity and adult MD outcomes?",
+    "gold_doc_id": "med_019"
+  },
+  {
+    "query_id": "qv2_055",
+    "category": "complex",
+    "source": "medical_pdf:B09474-eng.pdf",
+    "query": "How do the dosages of isoniazid and rifampicin in combination tablets impact treatment efficacy for multidrug-resistant tuberculosis compared to single-drug formulations?",
+    "gold_doc_id": "medpdf_015"
+  },
+  {
+    "query_id": "qv2_056",
+    "category": "complex",
+    "source": "medical_pdf:B09474-eng.pdf",
+    "query": "How does the safety profile of liposomal amphotericin B compare to the sodium deoxycholate formulation, and how does this impact its prioritization for use?",
+    "gold_doc_id": "medpdf_016"
+  },
+  {
+    "query_id": "qv2_057",
+    "category": "complex",
+    "source": "medical_pdf:B09474-eng.pdf",
+    "query": "How do local availability and cost influence the choice between clotrimazole vaginal cream (1% vs. 10%) and fluconazole oral liquid (50 mg/5 mL) for treatment?",
+    "gold_doc_id": "medpdf_017"
+  },
+  {
+    "query_id": "qv2_058",
+    "category": "complex",
+    "source": "medical_pdf:B09474-eng.pdf",
+    "query": "How do the dosage forms (oral liquid vs. powder for injection) and concentrations (40 mg/mL vs. 50/100 mg) of antifungal medications impact treatment efficacy for chronic pulmonary aspergillosis?",
+    "gold_doc_id": "medpdf_018"
+  },
+  {
+    "query_id": "qv2_059",
+    "category": "complex",
+    "source": "medical_pdf:B09474-eng.pdf",
+    "query": "How do the availability of scored tablets and the development of paediatric dosage forms interact to improve the accessibility and quality of pre-exposure prophylaxis treatments for children?",
+    "gold_doc_id": "medpdf_019"
+  },
+  {
+    "query_id": "qv2_060",
+    "category": "long_doc",
+    "source": "scifact",
+    "query": "How does Simvastatin supplementation affect CD40 expression in venous grafts?",
+    "gold_doc_id": "sci_020"
+  },
+  {
+    "query_id": "qv2_061",
+    "category": "long_doc",
+    "source": "scifact",
+    "query": "Which RNA polymerase transcribes 5S rRNA, and where does this process occur?",
+    "gold_doc_id": "sci_021"
+  },
+  {
+    "query_id": "qv2_062",
+    "category": "long_doc",
+    "source": "scifact",
+    "query": "What specific EMT-inducers control the progenitor and mesenchymal-like phenotype in EpCAM+ cells and Fibros?",
+    "gold_doc_id": "sci_022"
+  },
+  {
+    "query_id": "qv2_063",
+    "category": "long_doc",
+    "source": "scifact",
+    "query": "What percentage of adults with fever and parasitaemia \u22655000 parasites/microl would be untreated using the algorithms?",
+    "gold_doc_id": "sci_023"
+  },
+  {
+    "query_id": "qv2_064",
+    "category": "long_doc",
+    "source": "scifact",
+    "query": "What techniques are essential for identifying rare variants in multifactorial disease susceptibility?",
+    "gold_doc_id": "sci_024"
+  },
+  {
+    "query_id": "qv2_065",
+    "category": "long_doc",
+    "source": "pubmedqa_clinical",
+    "query": "What were the mean (\u00b1 SD) values for SUP-CTV target motion in the AP direction?",
+    "gold_doc_id": "med_020"
+  },
+  {
+    "query_id": "qv2_066",
+    "category": "long_doc",
+    "source": "pubmedqa_clinical",
+    "query": "What were the specific perioperative neurologic complications observed in the study?",
+    "gold_doc_id": "med_021"
+  },
+  {
+    "query_id": "qv2_067",
+    "category": "long_doc",
+    "source": "pubmedqa_clinical",
+    "query": "What specific concentration of chloroquine decreases antigen-presenting cell stimulation in C57BL/6 anti-BALB/c T-cell responses?",
+    "gold_doc_id": "med_022"
+  },
+  {
+    "query_id": "qv2_068",
+    "category": "long_doc",
+    "source": "pubmedqa_clinical",
+    "query": "How did exercise training affect the QT/RR slope in men and women?",
+    "gold_doc_id": "med_023"
+  },
+  {
+    "query_id": "qv2_069",
+    "category": "long_doc",
+    "source": "pubmedqa_clinical",
+    "query": "What was the mean age of the patients in the isolated TBI study?",
+    "gold_doc_id": "med_024"
+  },
+  {
+    "query_id": "qv2_070",
+    "category": "long_doc",
+    "source": "medical_pdf:B09474-eng.pdf",
+    "query": "What is the recommended dosage form for lopinavir + ritonavir in solid oral form?",
+    "gold_doc_id": "medpdf_020"
+  },
+  {
+    "query_id": "qv2_071",
+    "category": "long_doc",
+    "source": "medical_pdf:B09474-eng.pdf",
+    "query": "What is the recommended dosage of dolutegravir for patients weighing \u2265 25 kg?",
+    "gold_doc_id": "medpdf_021"
+  },
+  {
+    "query_id": "qv2_072",
+    "category": "long_doc",
+    "source": "medical_pdf:B09474-eng.pdf",
+    "query": "What is the equivalent amount of tenofovir disoproxil in the efavirenz + lamivudine + tenofovir tablet?",
+    "gold_doc_id": "medpdf_022"
+  },
+  {
+    "query_id": "qv2_073",
+    "category": "long_doc",
+    "source": "medical_pdf:B09474-eng.pdf",
+    "query": "What is the recommended dosage of valganciclovir for oral solution?",
+    "gold_doc_id": "medpdf_023"
+  },
+  {
+    "query_id": "qv2_074",
+    "category": "long_doc",
+    "source": "medical_pdf:B09474-eng.pdf",
+    "query": "What is the dosage of glecaprevir + pibrentasvir granules in a sachet?",
+    "gold_doc_id": "medpdf_024"
+  }
+]

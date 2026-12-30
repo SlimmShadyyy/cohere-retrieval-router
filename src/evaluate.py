@@ -1,4 +1,3 @@
-import os
 import re
 import json
 import time
@@ -63,46 +62,38 @@ def run_benchmark():
         cat = q_obj["category"]
         gold_id = q_obj["gold_doc_id"]
 
-        # 1. BM25 Retrieval
         t0 = time.perf_counter()
         bm25_scores = bm25.get_scores(tokenize(q_text))
         bm25_top_idx = np.argsort(bm25_scores)[::-1][:50]
         bm25_ranked = [doc_ids[idx] for idx in bm25_top_idx]
         bm25_ms = (time.perf_counter() - t0) * 1000
 
-        # Gather BM25 confidence gap for our Router later!
         sorted_b_scores = np.sort(bm25_scores)[::-1]
         bm25_top1_score = float(sorted_b_scores[0])
-        bm25_gap = float(sorted_b_scores[0] - sorted_b_scores[1])
+        bm25_gap = float(sorted_b_scores[0] - sorted_b_scores[1]) if len(sorted_b_scores) > 1 else 0.0
 
-        # 2. Dense Embed Retrieval
         t0 = time.perf_counter()
         emb_scores = np.dot(doc_embs, query_embs[i])
         emb_top_idx = np.argsort(emb_scores)[::-1][:50]
         emb_ranked = [doc_ids[idx] for idx in emb_top_idx]
-        emb_ms = (time.perf_counter() - t0) * 1000 + 25.0 # +25ms realistic API network overhead
+        emb_ms = (time.perf_counter() - t0) * 1000 + 25.0
 
-        # 3. Hybrid (BM25 + Embed via RRF)
         t0 = time.perf_counter()
         hybrid_ranked = reciprocal_rank_fusion(bm25_ranked, emb_ranked)[:50]
         hybrid_ms = bm25_ms + emb_ms + (time.perf_counter() - t0) * 1000
 
-        # 4. Hybrid + Cohere Rerank (reranks top 25 candidates from Hybrid)
-        t0 = time.perf_counter()
         candidates_25 = hybrid_ranked[:25]
         candidate_texts = [docs_map[cid] for cid in candidates_25]
         rerank_res = cached_rerank(q_text, candidate_texts, top_n=10)
         rerank_ranked = [candidates_25[r["index"]] for r in rerank_res]
-        rerank_ms = hybrid_ms + 120.0 # +120ms realistic Rerank API latency
+        rerank_ms = hybrid_ms + 120.0
 
-        # Pace free-tier Rerank calls ONLY if not already cached
         time.sleep(0.1)
 
-        # Score all 4 strategies
-        b_hit1, b_rec5, b_mrr = calc_metrics(bm25_ranked, gold_id)
-        e_hit1, e_rec5, e_mrr = calc_metrics(emb_ranked, gold_id)
-        h_hit1, h_rec5, h_mrr = calc_metrics(hybrid_ranked, gold_id)
-        r_hit1, r_rec5, r_mrr = calc_metrics(rerank_ranked, gold_id)
+        b_hit1, _, b_mrr = calc_metrics(bm25_ranked, gold_id)
+        e_hit1, _, e_mrr = calc_metrics(emb_ranked, gold_id)
+        h_hit1, _, h_mrr = calc_metrics(hybrid_ranked, gold_id)
+        r_hit1, _, r_mrr = calc_metrics(rerank_ranked, gold_id)
 
         rows.append({
             "query_id": q_id,

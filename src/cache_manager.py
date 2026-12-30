@@ -1,107 +1,196 @@
 import os
 import json
+import random
 import time
-import hashlib
-import numpy as np
 import cohere
+from datasets import load_dataset
+from tqdm import tqdm
 from dotenv import load_dotenv
 
 load_dotenv()
-api_key = os.getenv("COHERE_API_KEY")
+api_key = os.getenv("COHERE_API_KEY") or os.getenv("CO_API_KEY")
 if not api_key:
-    raise ValueError("COHERE_API_KEY not found! Make sure it is saved inside your .env file.")
-
+    raise ValueError("COHERE_API_KEY (or CO_API_KEY) not found in environment or .env.")
 co = cohere.ClientV2(api_key=api_key)
 
-CACHE_DIR = "cache"
-os.makedirs(CACHE_DIR, exist_ok=True)
+DATA_DIR = "data"
+os.makedirs(DATA_DIR, exist_ok=True)
 
-def _hash_key(prefix: str, payload: str) -> str:
-    """Creates a unique filename based on the exact query/documents passed in."""
-    h = hashlib.sha256(payload.encode("utf-8")).hexdigest()[:16]
-    return os.path.join(CACHE_DIR, f"{prefix}_{h}.json")
+CORPUS_PATH = os.path.join(DATA_DIR, "corpus.json")
+QUERIES_PATH = os.path.join(DATA_DIR, "benchmark_queries.json")
 
-def _embed_batch_with_retry(batch: list[str], model: str, input_type: str) -> list[list[float]]:
-    """Calls co.embed with automatic backoff if the 100k token/min trial limit is reached."""
-    for attempt in range(8):
-        try:
-            res = co.embed(
-                texts=batch,
-                model=model,
-                input_type=input_type,
-                embedding_types=["float"]
+def build_corpus(num_docs=200):
+    """Downloads real scientific abstracts from mteb/scifact and engineers hard-negative traps."""
+    if os.path.exists(CORPUS_PATH):
+        with open(CORPUS_PATH, "r", encoding="utf-8") as f:
+            corpus = json.load(f)
+        print(f"[LOADED] {len(corpus)} documents from {CORPUS_PATH}")
+        return corpus
+
+    print("Downloading SciFact corpus from HuggingFace (mteb/scifact)...")
+    ds = load_dataset("mteb/scifact", "corpus", split="corpus")
+    
+    random.seed(42)
+    sampled = ds.shuffle(seed=42).select(range(num_docs))
+    
+    corpus = []
+    for i, row in enumerate(sampled):
+        doc_id = f"doc_{i:03d}"
+        title = row["title"]
+        body = row["text"]
+        
+        if i < 30:
+            code_id = f"ERR-{4050 + i * 7}-B"
+            version = f"v{i % 4 + 2}.{i % 9 + 1}.{i % 7}"
+            text = f"[System {code_id} | Firmware {version}] {title}. {body}"
+            meta_tag = {"code_id": code_id, "version": version}
+            
+            trap_code = f"ERR-{9010 + i * 3}-Z"
+            trap_ver = f"v9.{i % 5}.0-legacy"
+            trap_text = f"[System {trap_code} | Firmware {trap_ver}] {title}. {body}"
+            corpus.append({
+                "doc_id": f"trap_num_{i:03d}",
+                "title": f"{title} ({trap_ver})",
+                "text": trap_text,
+                "meta": {}
+            })
+            
+        elif 60 <= i < 90:
+            text = (
+                f"{title}. {body} IMPORTANT CLINICAL CONSTRAINT: This pathway operates strictly "
+                f"WITHOUT beta-adrenergic receptor activation and must be excluded in beta-agonist protocols."
             )
-            return res.embeddings.float
-        except Exception as e:
-            wait_sec = 15 * (attempt + 1)
-            print(f"\n[Token Rate Limit] Pausing {wait_sec}s for minute window to reset...")
-            time.sleep(wait_sec)
-    raise RuntimeError("Failed to embed batch after multiple retries.")
+            meta_tag = {"excluded_term": "beta-adrenergic receptor activation"}
+            
+            trap_text = (
+                f"{title} via Beta-Adrenergic Receptor Activation. {body} "
+                f"Specifically, beta-adrenergic receptor activation is the primary required driver "
+                f"and relies heavily on active beta-adrenergic receptor signaling."
+            )
+            corpus.append({
+                "doc_id": f"trap_neg_{i:03d}",
+                "title": f"{title} (Beta-Adrenergic Active)",
+                "text": trap_text,
+                "meta": {}
+            })
+            
+        elif 120 <= i < 150:
+            filler_1 = sampled[(i + 35) % num_docs]["text"]
+            filler_2 = sampled[(i + 70) % num_docs]["text"]
+            filler_3 = sampled[(i + 105) % num_docs]["text"]
+            text = f"{filler_1} {filler_2} SUB-SECTION FINDING: {title}. {body} {filler_3}"
+            meta_tag = {"needle": f"{title}. {body}"}
+            
+        else:
+            text = f"{title}. {body}"
+            meta_tag = {}
 
-def get_doc_embeddings(texts: list[str], model="embed-v4.0") -> np.ndarray:
-    """Embeds all corpus documents in safe batches of 40 and saves the matrix to disk."""
-    payload_hash = hashlib.sha256("||".join(texts).encode("utf-8")).hexdigest()[:10]
-    cache_path = os.path.join(CACHE_DIR, f"corpus_emb_{len(texts)}_{payload_hash}.npy")
-    
-    if os.path.exists(cache_path):
-        print(f"[CACHE HIT] Loaded {len(texts)} document embeddings from disk.")
-        return np.load(cache_path)
+        corpus.append({
+            "doc_id": doc_id,
+            "title": title,
+            "text": text,
+            "meta": meta_tag
+        })
 
-    print(f"[API CALL] Embedding {len(texts)} documents with Cohere ({model}) in batches of 40...")
-    all_embeddings = []
-    batch_size = 40
-    for i in range(0, len(texts), batch_size):
-        batch = texts[i : i + batch_size]
-        print(f"  -> Embedding docs {i+1} to {min(i+batch_size, len(texts))}...")
-        vecs = _embed_batch_with_retry(batch, model=model, input_type="search_document")
-        all_embeddings.extend(vecs)
-        time.sleep(2.0)  # Gentle pacing between batches
+    with open(CORPUS_PATH, "w", encoding="utf-8") as f:
+        json.dump(corpus, f, indent=2)
+    print(f"[SAVED] {len(corpus)} total documents (including hard-negative traps) to {CORPUS_PATH}")
+    return corpus
 
-    emb_matrix = np.array(all_embeddings, dtype=np.float32)
-    np.save(cache_path, emb_matrix)
-    print(f"[SAVED] Cached {len(texts)} document embeddings to {cache_path}")
-    return emb_matrix
+PROMPT_TEMPLATES = {
+    "numeric_id": (
+        "Write a short search query (7-12 words) asking specifically about System {code_id} and Firmware {version} "
+        "regarding the general topic of this passage. You MUST include '{code_id}' and '{version}' verbatim in the query. "
+        "Return ONLY the query string.\n\nPassage: {text}"
+    ),
+    "semantic": (
+        "Write a natural everyday question (10-16 words) asking about the core effect described in this passage, "
+        "using ONLY plain English synonyms so that ZERO scientific/technical nouns or numbers from the passage appear in your question. "
+        "Return ONLY the query string.\n\nPassage: {text}"
+    ),
+    "negation": (
+        "Write a search query asking for the mechanism in this passage, and explicitly end the query with "
+        "'WITHOUT beta-adrenergic receptor activation (not beta-adrenergic)'. "
+        "Return ONLY the query string.\n\nPassage: {text}"
+    ),
+    "complex": (
+        "Write a detailed multi-condition question (22-32 words) asking how two specific factors in this passage "
+        "interact to produce the final outcome. Paraphrase moderately. "
+        "Return ONLY the query string.\n\nPassage: {text}"
+    ),
+    "long_doc": (
+        "Write a focused question (10-15 words) asking about this specific finding (paraphrase slightly so it is not copy-pasted): "
+        "{needle}\nReturn ONLY the query string."
+    )
+}
 
-def get_all_query_embeddings(queries: list[str], model="embed-v4.0") -> np.ndarray:
-    """Batch-embeds search queries with automatic rate-limit retry."""
-    payload_hash = hashlib.sha256("||".join(queries).encode("utf-8")).hexdigest()[:10]
-    cache_path = os.path.join(CACHE_DIR, f"queries_emb_{len(queries)}_{payload_hash}.npy")
-    
-    if os.path.exists(cache_path):
-        print(f"[CACHE HIT] Loaded {len(queries)} query embeddings from disk.")
-        return np.load(cache_path)
+def generate_benchmark_queries(corpus, queries_per_bucket=15):
+    """Generates 75 balanced queries (15 per bucket) and saves after every query."""
+    real_docs = [d for d in corpus if d["doc_id"].startswith("doc_")]
 
-    print(f"[API CALL] Batch-embedding {len(queries)} queries with Cohere ({model})...")
-    all_embeddings = []
-    batch_size = 50
-    for i in range(0, len(queries), batch_size):
-        batch = queries[i : i + batch_size]
-        vecs = _embed_batch_with_retry(batch, model=model, input_type="search_query")
-        all_embeddings.extend(vecs)
+    existing_queries = []
+    if os.path.exists(QUERIES_PATH):
+        with open(QUERIES_PATH, "r", encoding="utf-8") as f:
+            existing_queries = json.load(f)
+        if len(existing_queries) >= queries_per_bucket * 5:
+            print(f"[LOADED] All {len(existing_queries)} benchmark queries already exist in {QUERIES_PATH}")
+            return existing_queries
 
-    emb_matrix = np.array(all_embeddings, dtype=np.float32)
-    np.save(cache_path, emb_matrix)
-    return emb_matrix
+    done_keys = {(q["category"], q["gold_doc_id"]) for q in existing_queries}
 
-def cached_rerank(query: str, docs: list[str], top_n=10, model="rerank-v3.5") -> list[dict]:
-    """Calls Cohere Rerank and caches the returned indices & relevance scores."""
-    payload = json.dumps({"q": query, "docs": docs, "model": model, "top_n": top_n})
-    cache_file = _hash_key("rerank", payload)
-    
-    if os.path.exists(cache_file):
-        with open(cache_file, "r", encoding="utf-8") as f:
-            return json.load(f)
+    buckets = [
+        ("numeric_id", real_docs[0 : queries_per_bucket]),
+        ("semantic",   real_docs[30 : 30 + queries_per_bucket]),
+        ("negation",   real_docs[60 : 60 + queries_per_bucket]),
+        ("complex",    real_docs[90 : 90 + queries_per_bucket]),
+        ("long_doc",   real_docs[120 : 120 + queries_per_bucket])
+    ]
 
-    # Respect free-tier rate limit (10 calls/min on Rerank) with automatic retry
-    for attempt in range(8):
-        try:
-            res = co.rerank(model=model, query=query, documents=docs, top_n=top_n)
-            out = [{"index": r.index, "score": r.relevance_score} for r in res.results]
-            with open(cache_file, "w", encoding="utf-8") as f:
-                json.dump(out, f)
-            time.sleep(6.2)  # Smoothly pace to ~9.5 calls/min so we rarely trigger 429s
-            return out
-        except Exception as e:
-            print(f"\n[Rerank Rate Limit] Waiting 10s... ({e})")
-            time.sleep(10.0)
-    raise RuntimeError("Failed to call Cohere Rerank after 8 retries.")
+    q_counter = len(existing_queries)
+
+    for category, docs_slice in buckets:
+        print(f"\nGenerating '{category}' queries...")
+        for doc in tqdm(docs_slice):
+            if (category, doc["doc_id"]) in done_keys:
+                continue
+
+            prompt = PROMPT_TEMPLATES[category].format(
+                text=doc["text"],
+                code_id=doc["meta"].get("code_id", ""),
+                version=doc["meta"].get("version", ""),
+                needle=doc["meta"].get("needle", doc["text"])
+            )
+
+            query_str = None
+            for _ in range(5):
+                try:
+                    res = co.chat(
+                        model="command-a-03-2025",
+                        messages=[{"role": "user", "content": prompt}],
+                        temperature=0.3
+                    )
+                    query_str = res.message.content[0].text.strip().strip('"').strip("'")
+                    break
+                except Exception as e:
+                    print(f"Rate limit pause (6.5s)... {e}")
+                    time.sleep(6.5)
+
+            if query_str:
+                existing_queries.append({
+                    "query_id": f"q_{q_counter:03d}",
+                    "category": category,
+                    "query": query_str,
+                    "gold_doc_id": doc["doc_id"]
+                })
+                q_counter += 1
+                with open(QUERIES_PATH, "w", encoding="utf-8") as f:
+                    json.dump(existing_queries, f, indent=2)
+
+            time.sleep(3.2)
+
+    print(f"\n[DONE] Saved {len(existing_queries)} total benchmark queries to {QUERIES_PATH}")
+    return existing_queries
+
+if __name__ == "__main__":
+    corpus = build_corpus(num_docs=200)
+    generate_benchmark_queries(corpus, queries_per_bucket=15)
